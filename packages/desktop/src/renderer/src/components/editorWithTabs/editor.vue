@@ -939,7 +939,7 @@ const imageAction = async (
     const replacement = isTabSavedOnDisk
       ? filename.replace(/\.[^/.]+$/, '') // Filename w/o extension
       : ''
-    return imagePath.replace(/\${filename}/g, replacement)
+    return imagePath.replace(/\${filename}/g, () => replacement)
   }
 
   const resolvedGlobalImageFolderPath = getResolvedImagePath(imageFolderPath.value)
