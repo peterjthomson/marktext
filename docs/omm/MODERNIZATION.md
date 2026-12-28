@@ -1,6 +1,6 @@
 # Modernization and upstream review
 
-Reviewed 29 December 2026. The fork's published release remains 0.20.0-omm.4; the current upstream base in `upstream.json` remains v0.20.0-rc.6. The candidate version is 0.20.0-omm.5; no release has been published and the upstream base is unchanged.
+Reviewed 29 December 2026. The fork's published release remains 0.20.0-omm.4; the current upstream base in `upstream.json` remains v0.20.0-rc.6. The candidate version is 0.20.0-omm.6; the .5 tag remains an unpublished failed build attempt and the upstream base is unchanged.
 
 ## Upstream release
 
@@ -33,3 +33,7 @@ The initial production audit reported 3 critical, 82 high, 56 moderate and 18 lo
 Apple's [current icon guidance](https://developer.apple.com/design/human-interface-guidelines/app-icons/) permits a flat bitmap as well as layered [Icon Composer](https://developer.apple.com/icon-composer/) files. The fork's 1024×1024 source and ICNS packaging remain supported. A follow-up layered icon should preserve the existing identity, preview the system's default/dark/mono appearances, and preserve the ICNS fallback and DMG icon for compatible builders. Test a packaged bundle on the intended Xcode/macOS build host; do not substitute an unverified .icon directory for the current artifact.
 
 Follow the existing [release protocol](RELEASE-PROTOCOL.md). Keep published versions, notarization credentials, release-feed identity, and release assets out of maintenance PRs.
+
+## Linux release compatibility
+
+The .5 tag's package job failed because the release ran Ubuntu 22.04 (GCC 11), while the successful PR package ran Ubuntu 26.04. Electron 45's V8 headers reject the older GCC attribute syntax. Use the same explicit Ubuntu 22.04 and Clang 15 package toolchain for PR and release, with identical Node and Python versions; preserving the glibc baseline avoids an unintentional Linux support change. GitHub's [Jammy-hosted runner retirement](https://github.com/actions/runner-images/issues/14254) is scheduled for April 2027; evaluate a pinned Jammy container or declared higher compatibility floor before retirement.
