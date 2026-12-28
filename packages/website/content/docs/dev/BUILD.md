@@ -43,7 +43,7 @@ Below are the complete build instructions, which may help you troubleshoot the a
 
 Before you can get started developing, you need set up your build environment:
 
-- Node.js `>=20.19.0` and pnpm `>=10`
+- Node.js `>=22.12.0` and pnpm `>=10`
 - Python `>=3.12` for node-gyp
 - C++ compiler and development tools
 - Build is supported on Linux, macOS and Windows

@@ -25,8 +25,6 @@ export default function CommandPalette({ open, onClose }: Props) {
   useEffect(() => {
     if (!open) return
     loadIndex().then(setIndex).catch((err) => setError((err as Error).message))
-    setQuery('')
-    setSelected(0)
     queueMicrotask(() => inputRef.current?.focus())
   }, [open])
 
@@ -43,10 +41,6 @@ export default function CommandPalette({ open, onClose }: Props) {
   }, [index, query])
 
   const groups = useMemo(() => groupHits(hits), [hits])
-
-  useEffect(() => {
-    setSelected(0)
-  }, [query])
 
   const navigateTo = useCallback(
     (hit: SearchHit) => {
@@ -111,7 +105,10 @@ export default function CommandPalette({ open, onClose }: Props) {
             type="text"
             placeholder="Search documentation…"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setSelected(0)
+            }}
           />
           <span className="esc">esc</span>
         </div>

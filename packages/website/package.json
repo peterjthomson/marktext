@@ -19,7 +19,7 @@
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
     "hast-util-to-string": "^3.0.1",
-    "next": "^15.5.19",
+    "next": "^16.5.3",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "rehype-autolink-headings": "^7.1.0",
@@ -36,17 +36,16 @@
     "unist-util-visit": "^5.1.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.5",
-    "@opennextjs/cloudflare": "^1.19.11",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@tailwindcss/postcss": "^4.3.1",
     "@types/node": "^22.20.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.4",
-    "eslint-config-next": "^15.5.19",
+    "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4.3.1",
     "tsx": "^4.22.4",
     "typescript": "^5.9.3",
-    "wrangler": "^4.103.0"
+    "wrangler": "^4.160.1"
   }
 }

@@ -77,7 +77,7 @@ const handleError = async(title: string, error: Error, type: ErrorType): Promise
 
     switch (response) {
       case 1: {
-        clipboard.writeText(`${title}\n${stack}`)
+        clipboard.writeText(`${title}\n${stack}`).catch(err => console.error(err)) // OMM: Electron 45 async clipboard
         break
       }
       // The Report button is disabled: the issues it prefilled carried only a

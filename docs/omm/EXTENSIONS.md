@@ -126,6 +126,8 @@ fast. Keep this list short, and prefer upstream PRs over carrying a patch.
 
 ### Build, CI and docs
 
+The root dependency resolutions (`pnpm-lock.yaml` and `pnpm-workspace.yaml`) are fork-maintained build inputs; regenerate and reconcile them when integrating the next upstream release.
+
 Windows builds detect the installed Visual Studio toolchain; `.npmrc` must not
 force an older version. Linux builds finish AppImage, deb, rpm and tar.gz before
 building Snap in a separate packaging invocation: electron-builder 26.15.3
@@ -190,3 +192,24 @@ suite preserves behavior. Both are release gates.
 3. Add a spec under `test/unit/specs/omm/`.
 4. Add a ledger row above, with an honest answer in the "upstreamable" column.
 5. Run `pnpm omm:deltas` and confirm your file lands in the right category.
+
+### Temporary modernization backports
+
+These differences should disappear when the reviewed upstream release is integrated; do not claim the baseline tag has moved.
+
+| File | Purpose | Plan |
+| --- | --- | --- |
+| `packages/desktop/src/main/filesystem/markdown.ts` | Prevent lossy legacy-encoding saves (upstream #5904) | Remove divergence when upstream v0.24.0 is integrated |
+| `packages/website/package.json` | Migrate unsupported Next.js 15 to current OpenNext-compatible Next.js 16 | Reconcile with upstream website dependency baseline |
+| `packages/desktop/src/main/ipc/shell.ts` | Adopt Electron 45 async text and file clipboard operations | Reconcile with upstream #5908 |
+| `packages/desktop/src/main/exceptionHandler.ts` | Handle async error-report clipboard write | Reconcile with upstream #5908 |
+| `packages/desktop/src/main/app/index.ts` | Read screenshot bitmap via Electron 45 async clipboard | Reconcile with upstream #5908 |
+| `packages/website/eslint.config.mjs` | Native flat config for Next.js 16 | Reconcile against upstream website dependency baseline |
+| `packages/website/src/components/docs/DocsChrome.tsx` | Mount search palette when open for current React hooks semantics | Reconcile later |
+| `packages/website/src/components/docs/CommandPalette.tsx` | Reset search state on mount/input instead of effects | Reconcile later |
+| `packages/website/src/components/docs/DocsHeader.tsx` | Hydration-safe platform shortcut | Reconcile later |
+| `packages/website/src/components/docs/DocsSidebar.tsx` | Subscribe to persisted sidebar state | Reconcile later |
+| `packages/website/public/docs-index.json` | Regenerate search index after docs changes | Rebuild with docs:index |
+| `packages/website/tsconfig.json` | Next.js 16 generated React JSX and dev-type settings | Reconcile later |
+
+The website configuration was renamed from TypeScript to explicit ESM (next.config.mjs); Git detects this as a rename and the delta checker treats it as fork-owned.

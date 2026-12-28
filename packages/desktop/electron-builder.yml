@@ -139,6 +139,7 @@ nsis:
   perMachine: false
   include: windows/installer.nsh
 mac:
+  minimumSystemVersion: '13.0'
   artifactName: 'oh-my-marktext-mac-${arch}-${version}.${ext}'
   entitlementsInherit: build/mac/entitlements.mac.plist
   extendInfo:

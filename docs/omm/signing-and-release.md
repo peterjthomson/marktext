@@ -66,7 +66,7 @@ profile name>` (create one with `xcrun notarytool store-credentials`).
 #    to <upstream version>-omm.N, commit, and push main.
 
 # 2. Tag and push. This starts release.yml, which builds win/linux, creates a
-#    draft release with those assets plus SHA256SUMS.txt, then publishes it.
+#    draft release with those assets plus SHA256SUMS.txt. It does NOT publish it.
 git tag -a v0.20.0-omm.N -m "Oh My Marktext 0.20.0-omm.N"
 git push origin v0.20.0-omm.N
 
@@ -82,7 +82,7 @@ xcrun stapler validate dist/oh-my-marktext-mac-arm64-*.dmg
 #    And confirm latest-mac.yml matches the bytes on disk:
 shasum -a 512 dist/oh-my-marktext-mac-arm64-*.dmg | ...   # vs sha512 in dist/latest-mac.yml
 
-# 5. Upload the mac artifacts to the release the workflow published.
+# 5. Upload the verified mac artifacts to the DRAFT release created by the workflow.
 cd dist && gh release upload v0.20.0-omm.N \
   oh-my-marktext-mac-arm64-*.dmg oh-my-marktext-mac-arm64-*.dmg.blockmap \
   oh-my-marktext-mac-arm64-*.zip oh-my-marktext-mac-arm64-*.zip.blockmap \
@@ -95,6 +95,11 @@ shasum -a 256 oh-my-marktext-mac-arm64-*.dmg oh-my-marktext-mac-arm64-*.dmg.bloc
   >> /tmp/SHA256SUMS.txt
 sort -k2 /tmp/SHA256SUMS.txt -o /tmp/SHA256SUMS.txt
 gh release upload v0.20.0-omm.N /tmp/SHA256SUMS.txt --clobber
+
+# 7. Download the draft artifacts and verify the complete manifest and Mac bundle.
+#    Publish only once every required asset, notarization, and smoke check passes.
+#    Never publish a partial draft; immutable releases cannot gain missing assets.
+#    gh release edit v0.20.0-omm.N --draft=false
 ```
 
 ### Update the Homebrew cask
@@ -146,8 +151,8 @@ release after it was invisible to the auto-updater.
 If a genuinely experimental build is ever needed, mark that one release
 pre-release deliberately — do not derive it from the version string.
 
-Steps 5 and 6 are manual because the mac artifacts are produced off-CI. If a
-release ever ships without them, `gh release view <tag>` showing no
+Steps 5–7 are manual because the mac artifacts are produced off-CI. The tag workflow stages a draft; publish it only after the signed and notarized macOS assets and complete checksums have been verified. If a
+draft has not received them, `gh release view <tag>` showing no
 `*-mac-arm64-*` assets is the tell.
 
 ## How it is wired

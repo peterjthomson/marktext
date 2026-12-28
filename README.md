@@ -36,7 +36,7 @@ Oh My Marktext (OMM) is a **long-running sister fork** of [MarkText](https://git
 
 It is **not** a replacement for MarkText and **not** a claim that upstream is unmaintained. Upstream does the engine work; this fork carries a small set of packaging and workflow changes that upstream has not adopted. Where a change is generally useful, the goal is to send it upstream as a community PR rather than hold it here.
 
-**Current base:** [MarkText `v0.20.0-rc.6`](https://github.com/marktext/marktext/releases/tag/v0.20.0-rc.6)
+**Current base:** [MarkText `v0.20.0-rc.6`](https://github.com/marktext/marktext/releases/tag/v0.20.0-rc.6). Latest upstream release reviewed: [v0.24.0](https://github.com/marktext/marktext/releases/tag/v0.24.0). See [the current modernization and upstream plan](docs/omm/MODERNIZATION.md).
 
 ### Why it exists
 
@@ -84,7 +84,7 @@ All binaries can be downloaded from the [release page](https://github.com/peterj
 
 #### macOS
 
-The current release requires macOS 12 (Monterey) or later on Apple Silicon. Download `oh-my-marktext-mac-arm64-%version%.dmg`, open it, and drag the app to Applications. Builds are signed and notarized with a Developer ID certificate, so Gatekeeper lets them run without any Terminal workaround.
+The published 0.20.0-omm.4 release requires macOS 12 (Monterey) or later on Apple Silicon. Builds from source on the updated Electron 45 runtime require macOS 13 (Ventura) or later. Download `oh-my-marktext-mac-arm64-%version%.dmg`, open it, and drag the app to Applications. Builds are signed and notarized with a Developer ID certificate, so Gatekeeper lets them run without any Terminal workaround.
 
 On Apple Silicon, you can also install with Homebrew:
 
@@ -105,7 +105,7 @@ Download the AppImage, deb, rpm, snap or tarball from the [release page](https:/
 
 ## Development
 
-OMM tracks upstream's pnpm monorepo layout.
+OMM tracks upstream's pnpm monorepo layout. Use Node.js 22.12 or newer and the pnpm version pinned in the root package manifest.
 
 ```bash
 corepack enable
@@ -121,7 +121,7 @@ Upstream's [developer documentation](https://marktext.me/docs/dev/overview) appl
 
 OMM keeps its changes as a thin, reviewable layer on top of an upstream tag so that merging the next upstream release stays cheap:
 
-- Light Touch lives in `packages/desktop/src/common/lightTouch.ts` as a **pure module** with unit tests — Muya's serialization is not forked.
+- Light Touch lives in `packages/desktop/src/common/omm/lightTouch.ts` as a **pure module** with unit tests — Muya's serialization is not forked.
 - Branding, notarization, and CI changes are confined to `packages/desktop/package.json`, `packages/desktop/electron-builder.yml`, and `.github/workflows/`.
 - Upstream releases are merged in periodically; see `docs/todo/oh-my-marktext-rebase.md` for the tracking model.
 
