@@ -211,4 +211,5 @@ These differences should disappear when the reviewed upstream release is integra
 | `packages/website/src/components/docs/DocsSidebar.tsx` | Subscribe to persisted sidebar state | Reconcile later |
 | `packages/website/public/docs-index.json` | Regenerate search index after docs changes | Rebuild with docs:index |
 | `packages/website/tsconfig.json` | Next.js 16 generated React JSX and dev-type settings | Reconcile later |
-| `packages/website/next.config.ts` | Replaced with explicit ESM next.config.mjs for Next.js 16 | Reconcile upstream configuration |
+
+The website configuration was renamed from TypeScript to explicit ESM (next.config.mjs); Git detects this as a rename and the delta checker treats it as fork-owned.
