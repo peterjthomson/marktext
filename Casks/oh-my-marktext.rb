@@ -1,6 +1,6 @@
 cask "oh-my-marktext" do
-  version "0.20.0-omm.4"
-  sha256 "337dbf94b137c2a857b67d6fb91e7e5553c1ce0d5aade89922c747b733f4a953"
+  version "0.20.0-omm.6"
+  sha256 "8f18c4eb24ec8b3f11d37e3ec9a08b563df0f6584b410aee6f4fb52aa3e8396c"
 
   url "https://github.com/peterjthomson/marktext/releases/download/v#{version}/oh-my-marktext-mac-arm64-#{version}.dmg"
   name "Oh My Marktext"
@@ -8,7 +8,7 @@ cask "oh-my-marktext" do
   homepage "https://github.com/peterjthomson/marktext"
 
   depends_on arch: :arm64
-  depends_on macos: :monterey
+  depends_on macos: :ventura
 
   app "Oh My Marktext.app"
 

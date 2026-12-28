@@ -84,7 +84,7 @@ All binaries can be downloaded from the [release page](https://github.com/peterj
 
 #### macOS
 
-The published 0.20.0-omm.4 release requires macOS 12 (Monterey) or later on Apple Silicon. Builds from source on the updated Electron 45 runtime require macOS 13 (Ventura) or later. Download `oh-my-marktext-mac-arm64-%version%.dmg`, open it, and drag the app to Applications. Builds are signed and notarized with a Developer ID certificate, so Gatekeeper lets them run without any Terminal workaround.
+The published 0.20.0-omm.6 release requires macOS 13 (Ventura) or later on Apple Silicon. The older 0.20.0-omm.4 release supports macOS 12 (Monterey). Download `oh-my-marktext-mac-arm64-%version%.dmg`, open it, and drag the app to Applications. Builds are signed and notarized with a Developer ID certificate, so Gatekeeper lets them run without any Terminal workaround.
 
 On Apple Silicon, you can also install with Homebrew:
 

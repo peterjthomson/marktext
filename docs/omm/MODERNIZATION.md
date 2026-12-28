@@ -1,6 +1,6 @@
 # Modernization and upstream review
 
-Reviewed 29 December 2026. The fork's published release remains 0.20.0-omm.4; the current upstream base in `upstream.json` remains v0.20.0-rc.6. The candidate version is 0.20.0-omm.6; the .5 tag remains an unpublished failed build attempt and the upstream base is unchanged.
+Reviewed 29 December 2026. The fork's [published release is 0.20.0-omm.6](https://github.com/peterjthomson/marktext/releases/tag/v0.20.0-omm.6); the current upstream base in `upstream.json` remains v0.20.0-rc.6. The .5 tag remains an unpublished failed build attempt.
 
 ## Upstream release
 
