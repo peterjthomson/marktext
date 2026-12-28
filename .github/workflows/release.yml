@@ -117,9 +117,11 @@ jobs:
         shell: bash
         run: git config --global core.longpaths true
 
-      - name: Install Linux Build Dependencies
+      # Both PR and release package on Jammy to retain its glibc baseline.
+      # Electron 45 V8 headers are incompatible with Jammy's default GCC 11.
+      - name: Configure Linux packaging toolchain
         if: matrix.platform == 'linux'
-        run: sudo apt-get update && sudo apt-get install -y icnsutils graphicsmagick xz-utils libx11-dev libxkbfile-dev gnome-keyring libsecret-1-dev libfontconfig-dev rpm
+        uses: ./.github/actions/linux-package-toolchain
 
       - name: Install Python 3.12
         uses: actions/setup-python@v5.6.0

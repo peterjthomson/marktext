@@ -1,0 +1,14 @@
+name: Linux packaging toolchain
+description: Install the Jammy-compatible native compiler and packaging dependencies
+runs:
+  using: composite
+  steps:
+    - name: Install Linux packaging dependencies
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y clang-15 icnsutils graphicsmagick xz-utils libx11-dev libxkbfile-dev gnome-keyring libsecret-1-dev libfontconfig-dev rpm
+        clang-15 --version
+        clang++-15 --version
+        echo "CC=clang-15" >> "$GITHUB_ENV"
+        echo "CXX=clang++-15" >> "$GITHUB_ENV"
