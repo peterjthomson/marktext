@@ -46,15 +46,17 @@ for (const name of ['price$$list', 'notes$&todo']) {
     )
     const document = join(root, `${name}.md`)
     writeFileSync(document, '# Draft\n')
-    const { app, page } = await launchElectron([document], {
-      preferences: {
-        language: 'en',
-        imageInsertAction: 'folder',
-        imagePreferRelativeDirectory: true,
-        imageRelativeDirectoryBase: 'file',
-        imageRelativeDirectoryName: '${filename}.assets'
-      }
+    const { app, page } = await launchElectron([document])
+    await page.evaluate(payload => {
+      window.electron.ipcRenderer.send('mt::set-user-preference', payload)
+    }, {
+      language: 'en',
+      imageInsertAction: 'folder',
+      imagePreferRelativeDirectory: true,
+      imageRelativeDirectoryBase: 'file',
+      imageRelativeDirectoryName: '$' + '{filename}.assets'
     })
+    await page.waitForTimeout(500)
     try {
       await waitForEditor(page)
       await dropImage(page, source)

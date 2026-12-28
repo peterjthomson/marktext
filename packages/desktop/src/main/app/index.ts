@@ -643,11 +643,13 @@ class App {
           // PNG and hand the path to the renderer to insert at the cursor.
           let savedPath = ''
           try {
-            const image = clipboard.readImage()
+            const items = await clipboard.read() // OMM: Electron 45 clipboard API
+            const item = items.find(entry => entry.types.includes('image/png'))
             // `screencapture` leaves the clipboard untouched when the user
             // cancels (Esc); skip so we don't insert a stale/empty image.
-            if (!image.isEmpty()) {
-              const bufferImage = image.toPNG()
+            if (item) {
+              const blob = await item.getType('image/png')
+              const bufferImage = Buffer.from(await blob.arrayBuffer())
               await fsPromises.writeFile(screenshotFileName, bufferImage)
               savedPath = screenshotFileName
             }

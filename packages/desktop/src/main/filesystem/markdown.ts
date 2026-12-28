@@ -43,6 +43,7 @@ const convertLineEndings = (text: string, lineEnding: LineEnding): string => {
   return text.replace(LINE_ENDING_REG, getLineEnding(lineEnding))
 }
 
+// OMM: upstream #5904 backport; remove the delta at v0.24.0 integration.
 // These examples only explain a failed full-document check. Limiting them
 // must never determine whether a save is safe.
 const getUnrepresentableCharacterSample = (content: string, encoding: string): string[] => {

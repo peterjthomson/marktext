@@ -126,6 +126,8 @@ fast. Keep this list short, and prefer upstream PRs over carrying a patch.
 
 ### Build, CI and docs
 
+The root dependency resolutions (`pnpm-lock.yaml` and `pnpm-workspace.yaml`) are fork-maintained build inputs; regenerate and reconcile them when integrating the next upstream release.
+
 Windows builds detect the installed Visual Studio toolchain; `.npmrc` must not
 force an older version. Linux builds finish AppImage, deb, rpm and tar.gz before
 building Snap in a separate packaging invocation: electron-builder 26.15.3
@@ -190,3 +192,15 @@ suite preserves behavior. Both are release gates.
 3. Add a spec under `test/unit/specs/omm/`.
 4. Add a ledger row above, with an honest answer in the "upstreamable" column.
 5. Run `pnpm omm:deltas` and confirm your file lands in the right category.
+
+### Temporary modernization backports
+
+These differences should disappear when the reviewed upstream release is integrated; do not claim the baseline tag has moved.
+
+| File | Purpose | Plan |
+| --- | --- | --- |
+| `packages/desktop/src/main/filesystem/markdown.ts` | Prevent lossy legacy-encoding saves (upstream #5904) | Remove divergence when upstream v0.24.0 is integrated |
+| `packages/website/package.json` | Patch supported Next.js 15 series security advisories | Reconcile with upstream website dependency baseline |
+| `packages/desktop/src/main/ipc/shell.ts` | Adopt Electron 45 async text and file clipboard operations | Reconcile with upstream #5908 |
+| `packages/desktop/src/main/exceptionHandler.ts` | Handle async error-report clipboard write | Reconcile with upstream #5908 |
+| `packages/desktop/src/main/app/index.ts` | Read screenshot bitmap via Electron 45 async clipboard | Reconcile with upstream #5908 |
