@@ -1,9 +1,4 @@
-import { FlatCompat } from '@eslint/eslintrc'
-import { dirname } from 'node:path'
-import { fileURLToPath } from 'node:url'
-
-const __dirname = dirname(fileURLToPath(import.meta.url))
-const compat = new FlatCompat({ baseDirectory: __dirname })
+import nextVitals from 'eslint-config-next/core-web-vitals' // OMM: Next.js 16 flat config
 
 const config = [
   {
@@ -15,7 +10,7 @@ const config = [
       'node_modules/**'
     ]
   },
-  ...compat.extends('next/core-web-vitals'),
+  ...nextVitals,
   {
     rules: {
       '@next/next/no-img-element': 'off'

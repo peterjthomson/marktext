@@ -1,6 +1,6 @@
 # Modernization and upstream review
 
-Reviewed 29 December 2026. The fork's published release remains 0.20.0-omm.4; the current upstream base in `upstream.json` remains v0.20.0-rc.6. This PR does not change the version, publish a release, or claim an upstream merge.
+Reviewed 29 December 2026. The fork's published release remains 0.20.0-omm.4; the current upstream base in `upstream.json` remains v0.20.0-rc.6. The candidate version is 0.20.0-omm.5; no release has been published and the upstream base is unchanged.
 
 ## Upstream release
 
@@ -14,7 +14,7 @@ The standing fork contract is [EXTENSIONS.md](EXTENSIONS.md): preserve the produ
 
 ## Dependency and build care
 
-Keep a supported runtime and use the smallest compatible security patch rather than automatically migrating CodeMirror, Mermaid or the Next.js major line. Electron 42 is no longer supported ([official schedule](https://releases.electronjs.org/schedule)). Electron 44+ requires macOS 13 Ventura; a release on the modern runtime must explicitly retire Monterey support and update the published installation instructions. This branch updates the runtime to Electron 45.8.2 and the Node floor to 22.12; the old published binary's requirements are unchanged. Test the bundled native modules and clipboard/image pathways on actual target platforms before release.
+Keep a supported runtime and use the smallest compatible security patch rather than automatically migrating CodeMirror, Mermaid major lines. Electron 42 is no longer supported ([official schedule](https://releases.electronjs.org/schedule)). Electron 44+ requires macOS 13 Ventura; a release on the modern runtime must explicitly retire Monterey support and update the published installation instructions. This branch updates the runtime to Electron 45.8.2 and the Node floor to 22.12; the old published binary's requirements are unchanged. Test the bundled native modules and clipboard/image pathways on actual target platforms before release.
 
 From a fresh checkout:
 
@@ -26,7 +26,7 @@ pnpm --filter marktext exec playwright test test/e2e/launch.spec.ts test/e2e/edi
 pnpm audit --prod
 ```
 
-The initial production audit reported 3 critical, 82 high, 56 moderate and 18 low advisories. After the updates it reports 0 critical, 56 high, 34 moderate and 15 low. The Playwright harness uses temporary user data. Production advisory totals cover the entire workspace, including the website. Prioritize the website Next.js security fixes and desktop runtime/dependency paths separately; an advisory match is not proof of exploitability. Regenerate the lockfile with the pinned package manager, rather than editing resolved versions manually.
+The initial production audit reported 3 critical, 82 high, 56 moderate and 18 low advisories. After the updates it reports 0 critical, 56 high, 34 moderate and 15 low. The Playwright harness uses temporary user data. Production advisory totals cover the entire workspace, including the website. The initial Next.js 15 patch was rejected by the OpenNext support check, so this branch moves the website to supported Next.js 16. Prioritize the website security fixes and desktop runtime/dependency paths separately; an advisory match is not proof of exploitability. Regenerate the lockfile with the pinned package manager, rather than editing resolved versions manually.
 
 ## macOS icon and release
 

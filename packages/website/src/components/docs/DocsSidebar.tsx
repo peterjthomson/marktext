@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { DocTab, DocTabId } from '@/lib/docs-nav'
 import { DOC_TABS } from '@/lib/docs-nav'
 import { DOWNLOAD } from '@/lib/downloads'
@@ -9,6 +9,19 @@ import { GitHubIcon } from '@/components/Icons'
 import { useSidebar } from './sidebar-context'
 
 const STORAGE_KEY = 'marktext-doc-groups'
+const STORAGE_EVENT = 'marktext-doc-groups-changed'
+let inMemory = '{}'
+const readStorage = () => {
+  try { return localStorage.getItem(STORAGE_KEY) ?? inMemory } catch { return inMemory }
+}
+const subscribe = (callback: () => void) => {
+  window.addEventListener('storage', callback)
+  window.addEventListener(STORAGE_EVENT, callback)
+  return () => {
+    window.removeEventListener('storage', callback)
+    window.removeEventListener(STORAGE_EVENT, callback)
+  }
+}
 
 type Props = {
   activeTab: DocTabId
@@ -18,27 +31,15 @@ type Props = {
 export default function DocsSidebar({ activeTab, activeHref }: Props) {
   const tab = DOC_TABS.find((t) => t.id === activeTab) ?? DOC_TABS[0]
   const { open, setOpen } = useSidebar()
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY)
-      if (raw) setCollapsed(JSON.parse(raw))
-    } catch {
-      /* ignore */
-    }
-  }, [])
+  const stored = useSyncExternalStore(subscribe, readStorage, () => '{}')
+  let collapsed: Record<string, boolean> = {}
+  try { collapsed = JSON.parse(stored) ?? {} } catch { /* ignore corrupt stored state */ }
 
   function toggleGroup(key: string) {
-    setCollapsed((prev) => {
-      const next = { ...prev, [key]: !prev[key] }
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
-      } catch {
-        /* ignore */
-      }
-      return next
-    })
+    const next = { ...collapsed, [key]: !collapsed[key] }
+    inMemory = JSON.stringify(next)
+    try { localStorage.setItem(STORAGE_KEY, inMemory) } catch { /* keep in-memory state */ }
+    window.dispatchEvent(new Event(STORAGE_EVENT))
   }
 
   return (

@@ -61,7 +61,7 @@ export default function DocsChrome({ children }: Props) {
         <DocsHeader onSearchOpen={openPalette} />
         <DocsTabs activeTab={activeTab} />
         {children}
-        <CommandPalette open={paletteOpen} onClose={closePalette} />
+        {paletteOpen && <CommandPalette open={true} onClose={closePalette} />}
         <CopyButton />
       </div>
     </SidebarContext.Provider>

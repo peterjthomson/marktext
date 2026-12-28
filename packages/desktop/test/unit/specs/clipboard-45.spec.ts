@@ -1,3 +1,6 @@
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const handlers = vi.hoisted(() => new Map<string, (...args: unknown[]) => unknown>())
@@ -28,11 +31,13 @@ describe('Electron 45 clipboard IPC', () => {
   })
 
   it('reads the first file URI, preserving Unicode and spaces', async() => {
+    const first = join(tmpdir(), '文 note.png')
+    const second = join(tmpdir(), 'second.png')
     clipboard.read.mockResolvedValue([{
       types: ['text/uri-list'],
-      getType: async() => new Blob(['# comment\r\nfile:///tmp/%E6%96%87%20note.png\r\nfile:///tmp/second.png'])
+      getType: async() => new Blob(['# comment\r\n', pathToFileURL(first).href, '\r\n', pathToFileURL(second).href])
     }])
-    await expect(handlers.get('mt::clipboard::guess-file-path')!()).resolves.toBe('/tmp/文 note.png')
+    await expect(handlers.get('mt::clipboard::guess-file-path')!()).resolves.toBe(first)
   })
 
   it('returns an empty path for non-file clipboard entries', async() => {
